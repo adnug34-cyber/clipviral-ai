@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>ClipViral AI — Studio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#1a2940;--line:#263750;--text:#edf4ff;--muted:#9aabc3;--blue:#4f8cff;--cyan:#62d7e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#172b4b 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3478f6,#55d6d0);display:grid;place-items:center;color:#071323;font-weight:900}.tag{font-size:11px;color:#9ce6c1;border:1px solid #28634f;background:#123528;padding:4px 9px;border-radius:99px}
+h1{font-size:clamp(27px,6vw,42px);line-height:1.1;margin:0 0 10px}p{color:var(--muted);margin:0}.hero{margin-bottom:24px}.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}.card{background:linear-gradient(180deg,#152239,#101a2b);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 14px}.label{display:block;color:#c6d3e6;font-size:13px;margin:14px 0 7px}input,select{width:100%;border:1px solid #344761;border-radius:11px;padding:13px;background:#0b1525;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue)}.row{display:flex;gap:10px}.row>*{flex:1}.btn{border:0;border-radius:11px;padding:13px 16px;background:linear-gradient(110deg,#3478f6,#397fe5);color:white;font-weight:750;font:inherit;cursor:pointer;width:100%;margin-top:16px}.btn.secondary{background:#20324c;border:1px solid #344b6b}.hint{font-size:12px;margin-top:10px;color:#8fa2bc}.status{margin-top:13px;padding:12px;border-radius:10px;background:#0d192a;border:1px solid var(--line);color:#b9c9df;font-size:13px;display:none}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{padding:14px;border:1px solid var(--line);background:#101b2d;border-radius:13px}.tile b{display:block;margin:5px 0 2px}.tile small{color:var(--muted)}.icon{font-size:20px}.note{border-left:3px solid #e6b44b;padding:10px 12px;background:#292416;border-radius:7px;color:#e8d6a8;font-size:12px;margin-top:12px}footer{text-align:center;color:#7387a4;font-size:12px;margin-top:20px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:17px 13px 35px}.card{padding:15px}.row{flex-direction:column;gap:0}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">CV</div>ClipViral AI</div><span class="tag">STARTER • GRATIS</span></header>
+<section class="hero"><h1>Ubah video panjang<br>menjadi clip menarik.</h1><p>Studio clipping yang dirancang untuk digunakan langsung dari HP Android.</p></section>
+<div class="grid"><section>
+<div class="card"><h2>🎬 Buat proyek clip</h2>
+<label class="label" for="url">URL YouTube (video milik sendiri atau yang Anda punya izin gunakan)</label>
+<input id="url" type="url" placeholder="https://www.youtube.com/watch?v=...">
+<div class="row"><div><label class="label" for="duration">Durasi target</label><select id="duration"><option>30 detik</option><option selected>45 detik</option><option>60 detik</option><option>90 detik</option></select></div>
+<div><label class="label" for="ratio">Format video</label><select id="ratio"><option selected>Vertikal 9:16</option><option>Persegi 1:1</option><option>Horizontal 16:9</option></select></div></div>
+<label class="label" for="mode">Mode editing</label><select id="mode"><option>AI otomatis (backend belum terhubung)</option><option>Manual (backend belum terhubung)</option></select>
+<button class="btn" id="start">Siapkan proyek</button>
+<div class="status" id="status" role="status"></div>
+<div class="hint">Versi starter ini menyiapkan antarmuka proyek. Belum mengunduh atau memotong video.</div>
+</div>
+<div class="card"><h2>📁 File video dari HP</h2><label class="label" for="file">Pilih video yang sudah Anda miliki</label><input id="file" type="file" accept="video/*"><div class="hint" id="filehint">Pilih file video untuk menampilkan nama dan ukuran file.</div></div>
+</section>
+<aside>
+<div class="card"><h2>Fitur studio</h2><div class="tiles">
+<div class="tile"><span class="icon">✂️</span><b>Auto clipping</b><small>Perlu mesin pemroses</small></div>
+<div class="tile"><span class="icon">💬</span><b>Subtitle AI</b><small>Perlu speech-to-text</small></div>
+<div class="tile"><span class="icon">🔎</span><b>Auto zoom</b><small>Perlu analisis video</small></div>
+<div class="tile"><span class="icon">📱</span><b>Format Shorts</b><small>9:16 vertikal</small></div>
+</div><div class="note">Gunakan hanya video yang Anda miliki atau yang penggunaannya telah diizinkan. URL YouTube saja tidak otomatis memberi hak untuk mengunduh atau mengedit video.</div></div>
+<div class="card"><h2>Langkah berikutnya</h2><p style="font-size:13px">Hubungkan autentikasi owner, penyimpanan, antrean render, mesin FFmpeg, dan layanan AI sebelum fitur produksi diaktifkan.</p></div>
+</aside></div>
+<footer>ClipViral AI • Mobile-first starter interface</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+$('start').addEventListener('click',()=>{
+ const u=$('url').value.trim(), s=$('status');
+ if(!u){s.style.display='block';s.textContent='Masukkan URL video terlebih dahulu.';return;}
+ try{const x=new URL(u);if(!['youtube.com','www.youtube.com','youtu.be','m.youtube.com'].includes(x.hostname)){throw Error();}}
+ catch(e){s.style.display='block';s.textContent='URL belum valid. Masukkan tautan YouTube yang benar.';return;}
+ s.style.display='block';s.textContent='Data proyek siap disiapkan. Pemrosesan belum aktif karena backend AI dan mesin render belum dipasang.';
+});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];$('filehint').textContent=f?`${f.name} • ${(f.size/1024/1024).toFixed(1)} MB`:'Pilih file video untuk menampilkan nama dan ukuran file.';});
+</script></body></html>
